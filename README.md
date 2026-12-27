@@ -2,11 +2,14 @@
 
 A multilingual recovery desk for cash-on-delivery failures. One Node.js 24 process serves the customer chat, operations console, TMS poller and retry worker. No external packages or model credentials required.
 
-[Discovery](docs/discovery.md) · [Demo and incident walkthrough](docs/walkthrough.md)
+[Live demo](https://dellivery-ndr-rescue-8ael.onrender.com/) · [Architecture](ARCHITECTURE.md) · [Discovery](docs/discovery.md) · [Demo and incident walkthrough](docs/walkthrough.md)
 
-## Run
+## Setup and test logins
+
+Use Node.js 24 with npm. Clone the repo and run these commands from its root. Copy [.env.example](.env.example) only on first setup. Keep an existing .env intact.
 
 ```sh
+cp -n .env.example .env
 npm start
 ```
 
@@ -27,6 +30,21 @@ curl -X POST https://d2fx6o52qv8n2b.cloudfront.net/v1/sandbox/tenants \
 | REMINDER_MINUTES / POLL_MINUTES | 30 between silence checks and 5 between completed feed passes. |
 | HOST / PORT | 127.0.0.1 and 3000 locally. The Docker image listens on all interfaces. |
 | DB_PATH / DATA_KEY | rescue.db and a generated adjacent key file. For persistent hosting mount a private volume and set a stable high-entropy secret. |
+
+**Test access.** No login is required for the public demo. Select a Waiting shipment, open Customer chat and try “tomorrow morning” on a valid day. Switch back to the desk to inspect the timeline. Demo conversations are shared, so use fictional details only. For a password-protected private desk, use username `ops` and the locally configured `OPS_PASSWORD`. The evaluation routes use the supplied sandbox key and conversation ID.
+
+## Feature status
+
+| Feature | Status |
+| --- | --- |
+| Polling, pagination, throttling and idempotent write-back | Implemented and tested against the sandbox |
+| Web chat, four languages, confirmation, opt-out, reminder and handoff | Implemented |
+| Filters, timeline, takeover and recovery metrics | Implemented |
+| Per-brand settings, sample replay and cost estimate | Implemented |
+| PIN serviceability | Live with a sandbox key, simulated in the public demo |
+| Evaluation hooks | Enabled on Render. Set ENABLE_EVAL=true to test locally |
+| Outbound voice and direct WhatsApp integration | Outside the pilot |
+| Durable cloud storage and measured RTO reduction | Pending production rollout |
 
 ## Evaluation contract
 
@@ -66,3 +84,13 @@ The replay uses a fixed Monday in IST and a simulated TMS. It checks outcomes, s
 ## Deployment
 
 Deploy render.yaml as a single Docker web service or build the Dockerfile directly. Health endpoint is /health. The free Render configuration uses ephemeral storage. Sleep interrupts timers and restarts can discard chats, keys and opt-outs. Use only synthetic shipments there. For a real rollout require durable storage, authenticated customer sessions, individual staff access, retention controls and always-on workers. Keep evaluation routes off outside the test window.
+
+
+## AI usage log
+
+| Date | Tool | Work performed |
+| --- | --- | --- |
+| 27 Dec 2026 | OpenAI Codex | Analyzed the supplied brief and examples, designed the workflow, and generated the backend, local classifier, multilingual responses, web interfaces and TMS integration. |
+| 27 Dec 2026 | OpenAI Codex | Wrote and ran tests and the replay harness, fixed extraction errors, checked sandbox writes, prepared documentation and deployed the pilot to Render. |
+
+The running application uses local rules, example-based classification and response templates. It makes no hosted language-model calls.
