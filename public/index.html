@@ -1,22 +1,89 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rescue Desk · Dellivery</title><link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<header><div class="wrap"><div class="logo"><svg viewBox="0 0 32 32" width="34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10l12-7 12 7v13l-12 7-12-7Z M4 10l12 7 12-7M16 17v13M10 7l12 7v5"/></svg>Dellivery</div><span class="divider"></span>Rescue Desk<span id="sync">Connecting</span><b class="avatar">OP</b></div></header>
-<main class="wrap">
-<div id="overview"><div class="heading"><h1>Delivery recovery</h1><span id="date"></span></div><div id="metrics"></div></div>
-<section>
-<aside><div class="filters"><div class="heading"><h2>Shipments <small id="count"></small></h2><button id="reset">Reset filters</button></div>
-<input id="query" type="search" placeholder="Search AWB, brand or city" aria-label="Search shipments">
-<div class="pair"><select id="status" aria-label="Status"><option value="">All statuses</option></select><select id="reason" aria-label="Reason"><option value="">All reasons</option></select></div></div>
-<div id="queue"></div></aside>
-<article>
-<div id="details"></div>
-<nav><button id="thread" class="active">Conversation</button><button id="history">Timeline</button><a id="open" target="_blank" rel="noopener">Customer chat ↗</a></nav>
-<div id="messages" aria-live="polite"></div>
-<footer><div id="notice"></div><form hidden><input id="text" maxlength="1500" autocomplete="off" placeholder="Type a message…" required aria-label="Message"><button class="primary">Send ➤</button></form><div id="error" role="alert"></div></footer>
-</article></section></main><script type="module" src="/app.js"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rescue Desk · Dellivery</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="logo">
+          <svg
+            viewBox="0 0 32 32"
+            width="34"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path
+              d="M4 10l12-7 12 7v13l-12 7-12-7Z M4 10l12 7 12-7M16 17v13M10 7l12 7v5"
+            /></svg
+          >Dellivery
+        </div>
+        <span class="divider"></span>Rescue Desk<span id="sync">Connecting</span
+        ><b class="avatar">OP</b>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="overview">
+        <div class="heading">
+          <h1>Delivery recovery</h1>
+          <span id="date"></span>
+        </div>
+        <div id="metrics"></div>
+      </div>
+      <section>
+        <aside>
+          <div class="filters">
+            <div class="heading">
+              <h2>Shipments <small id="count"></small></h2>
+              <button id="reset">Reset filters</button>
+            </div>
+            <input
+              id="query"
+              type="search"
+              placeholder="Search AWB, brand or city"
+              aria-label="Search shipments"
+            />
+            <div class="pair">
+              <select id="status" aria-label="Status">
+                <option value="">All statuses</option></select
+              ><select id="reason" aria-label="Reason">
+                <option value="">All reasons</option>
+              </select>
+            </div>
+          </div>
+          <div id="queue"></div>
+        </aside>
+        <article>
+          <div id="details"></div>
+          <nav>
+            <button id="thread" class="active">Conversation</button
+            ><button id="history">Timeline</button
+            ><a id="open" target="_blank" rel="noopener">Customer chat ↗</a>
+          </nav>
+          <div id="messages" aria-live="polite"></div>
+          <footer>
+            <div id="notice"></div>
+            <form hidden>
+              <input
+                id="text"
+                maxlength="1500"
+                autocomplete="off"
+                placeholder="Type a message…"
+                required
+                aria-label="Message"
+              /><button class="primary">Send ➤</button>
+            </form>
+            <div id="error" role="alert"></div>
+          </footer>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -46,7 +46,7 @@ Confirm the proposed action with a second message. The handler waits for the wri
 
 ## Design
 
-The feed opens a reason-specific thread in English, Hindi, Hinglish or Tamil. Local language detection and slot extraction keep phone numbers and addresses out of remote prompts. Only the TMS receives required shipment data. Brand tone, allowed actions and languages live in brands.json. Changes require a restart.
+The feed opens a reason-specific thread in English, Hindi, Hinglish or Tamil. A local character-trigram nearest-neighbour classifier handles informal requests that miss the explicit intent rules. It can ask a follow-up or route to staff, and cannot authorize a write. Local language detection and slot extraction keep phone numbers and addresses out of remote prompts. Only the TMS receives required shipment data. Brand tone, allowed actions and languages live in brands.json. Changes require a restart.
 
 The desk refreshes every four seconds. Human takeover suspends automated replies and clears the pending proposal. Staff can reply and resume automation. STOP bypasses takeover, suppresses further contact locally and initiates an opt-out write. A single reminder precedes silent handoff. No transcript, key or raw TMS error is printed to the application log. SQLite stores encrypted transcripts and pending writes. Protect the database and its key separately in production.
 

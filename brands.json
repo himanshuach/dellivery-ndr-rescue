@@ -1,4 +1,12 @@
 {
-  "default":{"tone":"friendly","languages":["en","hi","hinglish","ta"],"actions":["reattempt","address","payment-mode","rto"]},
-  "Wakefit":{"tone":"formal","languages":["en","hi","hinglish","ta"],"actions":["reattempt","address","payment-mode","rto"]}
+  "default": {
+    "tone": "friendly",
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "actions": ["reattempt", "address", "payment-mode", "rto"]
+  },
+  "Wakefit": {
+    "tone": "formal",
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "actions": ["reattempt", "address", "payment-mode", "rto"]
+  }
 }

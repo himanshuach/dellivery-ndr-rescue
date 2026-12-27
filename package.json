@@ -1,1 +1,13 @@
-{"name":"dellivery-ndr-rescue","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node --env-file-if-exists=.env server.js","test":"node --test","eval":"node evaluate.js"}}
+{
+  "name": "dellivery-ndr-rescue",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "eval": "node evaluate.js"
+  }
+}
